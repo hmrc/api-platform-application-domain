@@ -16,15 +16,11 @@
 
 package uk.gov.hmrc.apiplatform.modules.applications.core.domain.models
 
-import java.time.Instant
-
 import uk.gov.hmrc.apiplatform.modules.common.domain.models.ClientId
 
 case class ApplicationToken(
     clientId: ClientId,
-    accessToken: String,
-    clientSecrets: List[ClientSecret],
-    lastAccessTokenUsage: Option[Instant]
+    clientSecrets: List[ClientSecret]
   )
 
 object ApplicationToken {
