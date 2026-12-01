@@ -29,18 +29,7 @@ class ApplicationTokenSpec extends BaseJsonFormattersSpec with FixedClock with C
     "convert to json" in {
       val inner = Json.toJson(ClientSecretSpec.example)
       testToJsonValues(example)(
-        "clientId"             -> JsString(clientIdOne.value),
-        "accessToken"          -> JsString(anAccessToken),
-        "clientSecrets"        -> JsArray(Seq(inner)),
-        "lastAccessTokenUsage" -> JsString(nowAsText)
-      )
-    }
-
-    "convert to json without last access token usage" in {
-      val inner = Json.toJson(ClientSecretSpec.example)
-      testToJsonValues(NoLastAccess.example)(
         "clientId"      -> JsString(clientIdOne.value),
-        "accessToken"   -> JsString(anAccessToken),
         "clientSecrets" -> JsArray(Seq(inner))
       )
     }
@@ -48,22 +37,13 @@ class ApplicationTokenSpec extends BaseJsonFormattersSpec with FixedClock with C
     "read from json" in {
       testFromJson[ApplicationToken](expectedJsonText)(example)
     }
-
-    "read from json without last access token usage" in {
-      testFromJson[ApplicationToken](NoLastAccess.jsonText)(NoLastAccess.example)
-    }
   }
 }
 
 object ApplicationTokenSpec extends FixedClock with ClientIdFixtures {
   val anAccessToken = "blahblahblah"
 
-  val example = ApplicationToken(clientIdOne, anAccessToken, List(ClientSecretSpec.example), Some(instant))
+  val example = ApplicationToken(clientIdOne, List(ClientSecretSpec.example))
 
-  val jsonText = s"""{"clientId":"$clientIdOne","accessToken":"$anAccessToken","clientSecrets":[${ClientSecretSpec.jsonText}],"lastAccessTokenUsage":"$nowAsText"}"""
-
-  object NoLastAccess {
-    val example  = ApplicationToken(clientIdOne, anAccessToken, List(ClientSecretSpec.example), None)
-    val jsonText = s"""{"clientId":"$clientIdOne","accessToken":"$anAccessToken","clientSecrets":[${ClientSecretSpec.jsonText}]}"""
-  }
+  val jsonText = s"""{"clientId":"$clientIdOne","clientSecrets":[${ClientSecretSpec.jsonText}]}"""
 }

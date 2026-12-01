@@ -37,10 +37,6 @@ class CoreApplicationSpec extends BaseJsonFormattersSpec with CoreApplicationFix
       testFromJson[CoreApplication](jsonText)(example)
     }
 
-    "read from json with no last access token usage" in {
-      testFromJson[CoreApplication](jsonTextNoLastAccessTokenUsage)(example.copy(token = ApplicationTokenSpec.NoLastAccess.example))
-    }
-
     "read from json with linked organisationId" in {
       testFromJson[CoreApplication](jsonTextWithLinkedOrgId)(example.copy(organisationId = Some(organisationIdOne)))
     }
@@ -117,9 +113,6 @@ object CoreApplicationSpec extends FixedClock with OrganisationIdFixtures {
 
   val jsonText =
     s"""{"id":"$id","token":${ApplicationTokenSpec.jsonText},"name":"App","deployedTo":"PRODUCTION","createdOn":"$nowAsText","grantLength":"P547D","access":${AccessSpec.emptyStandard},"state":${ApplicationStateSpec.jsonText},"rateLimitTier":"BRONZE","blocked":false,"ipAllowlist":{"required":false,"allowlist":[]},"deleteRestriction":{"deleteRestrictionType":"NO_RESTRICTION"},"lastActionActor":"UNKNOWN"}"""
-
-  val jsonTextNoLastAccessTokenUsage =
-    s"""{"id":"$id","token":${ApplicationTokenSpec.NoLastAccess.jsonText},"name":"App","deployedTo":"PRODUCTION","createdOn":"$nowAsText","grantLength":"P547D","access":${AccessSpec.emptyStandard},"state":${ApplicationStateSpec.jsonText},"rateLimitTier":"BRONZE","blocked":false,"ipAllowlist":{"required":false,"allowlist":[]},"lastActionActor":"UNKNOWN","deleteRestriction":{"deleteRestrictionType":"NO_RESTRICTION"},"lastActionActor":"UNKNOWN"}"""
 
   val jsonTextWithLinkedOrgId =
     s"""{"id":"$id", "token":${ApplicationTokenSpec.jsonText}, "organisationId":"$organisationIdOne","name":"App","deployedTo":"PRODUCTION","createdOn":"$nowAsText","grantLength":"P547D","access":${AccessSpec.emptyStandard},"state":${ApplicationStateSpec.jsonText},"rateLimitTier":"BRONZE","blocked":false,"ipAllowlist":{"required":false,"allowlist":[]},"deleteRestriction":{"deleteRestrictionType":"NO_RESTRICTION"},"lastActionActor":"UNKNOWN"}"""
